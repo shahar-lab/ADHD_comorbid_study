@@ -104,3 +104,37 @@ confirmed against a user screenshot.
 
 ## 7. Findings / Summary
 * (Leave this section blank until the figure is reviewed.)
+
+## 8. Added 2026-09-20: three forest plots (median + 95% credible interval)
+Three separate figures (PDF + PNG each in `output/`, no panel tags, no legend, no observed
+markers), styled after panel B of `analysis/cles_posterior/` (blue `#4477AA` dot, shape 16,
+horizontal interval bar, minimal theme, dashed reference line where one applies). Each shows
+the posterior median with an equal-tailed 95% credible interval (2.5%-97.5% quantiles). Draws
+are read directly from each domain's `artifacts/` (not from the combined-ratio outputs above).
+Row order, top to bottom: AQ, ASRS, WURS, BDI, OCI-R, PQ-B, STAI-State, STAI-Trait, ICAR.
+
+| Figure | Files | Measures | Quantity | Axis |
+|---|---|---|---|---|
+| Mean ratio | `forest_ratio` | 9 | `posterior_draws.rds$ratio` (with-ADHD mean / without-ADHD mean) | sized to medians + intervals, always includes 1 (5% padding); dashed line at 1; label "with ADHD mean / without ADHD mean" |
+| % above cutoff, with ADHD | `forest_pct_above_cutoff_adhd` | 8 (ICAR has no cutoff) | `1 - pnorm(cutoff, mean = draws$adhd, sd = sigma)` | 0 to 1 (proportion); no reference line |
+| % above cutoff, without ADHD | `forest_pct_above_cutoff_td` | 8 | same, with `draws$td` | 0 to 1 (proportion); no reference line |
+
+* **Cutoffs** (confirmed identical to each domain's `code/summarize_cutoff_proportions.R`):
+  AQ 32, ASRS 40, WURS 36, BDI 14, OCI-R 21, PQ-B 7, STAI-State 40, STAI-Trait 44.
+* **Model-implied proportion:** Gaussian, using `sigma` from `as_draws_df(model_fit)$sigma`,
+  paired index-for-index with the `posterior_draws.rds` group draws, exactly as in the sibling
+  scripts.
+* **Scripts:** `summarize_forest_intervals.R` -> `artifacts/forest_intervals.rds`;
+  `build_forest_plots.R` -> `artifacts/forest_plots.rds`; `export_forest_plots.R` -> `output/`.
+  `main.R` gained `library(brms)` and `library(posterior)` for the sigma draws.
+* **Assumptions tagged in code:** 5% x-axis padding on the ratio plot; x-labels of the two
+  cutoff plots.
+
+## 9. Added 2026-09-20: mean-ratio summary table
+Table of the mean ratio (with-ADHD mean / without-ADHD mean) for all 9 measures, filtered to
+`quantity == "ratio"` from `artifacts/forest_intervals.rds` (no draws recomputed). Columns:
+Measure, Median ratio, 95% CrI Lower, 95% CrI Upper (2.5%-97.5% quantiles), rounded to 3
+decimals. Rows follow the forest-plot order: AQ, ASRS, WURS, BDI, OCI-R, PQ-B, STAI-State,
+STAI-Trait, ICAR. Saved as `output/ratio_summary_table.csv` and a Markdown copy
+`output/ratio_summary_table.md`; script `summarize_ratio_table.R` (step 8 in `main.R`, which
+gained `library(knitr)` for `kable()`).
