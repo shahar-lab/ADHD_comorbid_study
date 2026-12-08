@@ -1,0 +1,5 @@
+"measure","cutoff","group","n_at_or_above","n_non_missing","observed_pct_at_or_above"
+"STAI-State",40,"ADHD",29,204,14.2
+"STAI-State",40,"TD",6,223,2.7
+"STAI-Trait",44,"ADHD",23,204,11.3
+"STAI-Trait",44,"TD",1,223,0.4

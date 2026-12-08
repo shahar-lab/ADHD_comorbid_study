@@ -138,3 +138,61 @@ decimals. Rows follow the forest-plot order: AQ, ASRS, WURS, BDI, OCI-R, PQ-B, S
 STAI-Trait, ICAR. Saved as `output/ratio_summary_table.csv` and a Markdown copy
 `output/ratio_summary_table.md`; script `summarize_ratio_table.R` (step 8 in `main.R`, which
 gained `library(knitr)` for `kable()`).
+
+## 10. Added 2026-10-28: full-name copies of all four plots
+
+Step 9 (`code/export_full_name_plots.R`) reloads the four finished plots from
+`artifacts/` and writes relabelled copies to `output/full_names/` (same file
+names, PDF + PNG, 10 x 8 in, 300 dpi). Only the displayed measure labels change.
+The forest plots change on the y-axis and `ratio_comparison` changes in its
+legend. Data, order and colours are unchanged, and the originals in `output/`
+are not touched. `output/full_names/` is a researcher-approved exception to the
+no-subfolders-in-output rule.
+
+| Abbreviation | Full name |
+|---|---|
+| WURS | Childhood ADHD symptoms |
+| ASRS | Adult ADHD symptoms |
+| BDI | Depressive symptoms |
+| PQ-B | Psychotic-like experiences |
+| STAI-Trait | Trait anxiety |
+| STAI-State | State anxiety |
+| OCI-R | Obsessive-compulsive symptoms |
+| AQ | Autistic traits |
+| ICAR | General cognitive ability |
+
+## 11. Added 2026-11-10: mean difference and mean ratio table (90% credible intervals)
+
+Step 10 (`code/summarize_diff_ratio_table.R`) reads the 4,000 posterior draws of the mean difference (with ADHD − without ADHD, raw score points) and the mean ratio (with ADHD / without ADHD) from each of the 9 sibling `*_regression_analysis/artifacts/posterior_draws.rds` files. For each measure it reports the median and the 90% equal-tailed credible interval (5th and 95th percentiles), labelled "Full name (abbreviation)", and writes `output/diff_ratio_table.csv` and `.md`. Nothing is refit. Its ratio columns are identical to `ratio_summary_table`. Differences are on each measure's own scale and are not comparable across measures.
+
+## 12. Changed 2026-11-10: `ratio_summary_table` now uses 90% credible intervals
+
+At the user's request, `code/summarize_ratio_table.R` (step 8) now reads the ratio draws straight from each sibling's `posterior_draws.rds` and reports the median with a 90% equal-tailed credible interval (5th and 95th percentiles), in columns `90% CrI Lower` / `90% CrI Upper`. This replaces the 95% intervals described in section 9. Labels, row order and rounding are unchanged. The forest plots still use 95% intervals from `artifacts/forest_intervals.rds`, which is no longer read by the table.
+
+## 13. Added 2026-11-10: combined grid of all nine regression-results figures
+
+Step 11 (`code/combine_regression_results.R`) places the nine finished `output/regression_results.png` figures from the sibling `*_regression_analysis/` folders into one 3 x 3 grid, each with a bold full-name title, e.g. "Depressive symptoms (BDI)". Order by row: WURS, ASRS, BDI / PQ-B, STAI-Trait, STAI-State / OCI-R, AQ, ICAR. The figures are copied as images and not redrawn, so each keeps its own A-D panel tags (ICAR has A-C only, with no cutoff panel). Each cell is 10 x 8 in plus a 0.5 in title strip, so the grid is 30 x 25.5 in at 300 dpi; the PDF holds the figures as 300-dpi images. It is saved as `output/regression_results_combined.pdf` and `.png`. It needs the `png` package (`install.packages("png")`). If a sibling figure is regenerated, rerun this step to update the grid.
+
+## 14. Added 2026-11-10: difference in % above clinical cutoff (with ADHD − without ADHD)
+
+Step 12 (`code/summarize_cutoff_diff.R`) computes, for each of the 4,000 posterior draws, the model-implied % of each group above the clinical cutoff (`1 - pnorm(cutoff, group mean, sigma)`, as in the sibling cutoff panels), and their difference in percentage points. Measures and cutoffs: WURS 36, ASRS 40, BDI 14, PQ-B 7, STAI-Trait 44, STAI-State 40, OCI-R 21, AQ 32 (ICAR has no cutoff). The AQ cutoff of 32 follows `aq_regression_analysis`; note that `analysis/auc/` lists AQ as having no established literature cutoff. The table (`output/cutoff_diff_table.csv`/`.md`) reports each group's median %, the median difference and its 90% equal-tailed credible interval, rounded to 1 decimal. The forest plot (`output/forest_cutoff_diff.pdf`/`.png`) shows the median and 90% interval per measure, with a dashed line at 0.
+
+## 15. Changed 2026-11-10: cutoff-difference figure now has two panels
+
+At the user's request, `output/forest_cutoff_diff.pdf`/`.png` (step 12) now follows the layout of `cles_posterior/output/cles_diagnostics`. Panel A shows the posterior distribution of the difference for each of the 8 measures (2 rows of 4, shared x-axis, per-measure colours from the CLES figure), with the median, 90% credible interval, a "median [lower-upper]" label and a dashed line at 0. Panel B is a forest plot of the posterior median with its 90% interval (blue dot) next to the observed difference (red triangle): the actual % of participants scoring at or above the cutoff in each group, with ADHD minus without ADHD, in the same participants each model was fit on (`df_regression.rds`). The table is unchanged. The step needs the `patchwork` package.
+
+## 16. Added 2026-11-10: two-panel mean-ratio figure
+
+Step 13 (`code/plot_ratio_diagnostics.R`) builds `output/ratio_diagnostics.pdf`/`.png` in the same layout as the cutoff-difference figure (section 15), for all 9 measures. Panel A shows the posterior distribution of the mean ratio (with ADHD mean / without ADHD mean) per measure (3 x 3, shared x-axis, per-measure colours, ICAR in #999933), with the median, 90% equal-tailed credible interval, a "median [lower-upper]" label and a dashed line at 1. Panel B is a forest plot of the posterior median with its 90% interval (blue dot) next to the observed ratio of the raw group means (red triangle), in the same participants each model was fit on (`df_regression.rds`).
+
+## 17. Added 2026-11-10: combined figure (CLES, % above cutoff difference, mean ratio)
+
+Step 14 (`code/plot_cles_panels.R`) redraws the two CLES panels from `analysis/cles_posterior/artifacts/` (`posterior_cles_draws.rds`, `observed_cles.rds`; nothing refit, that folder unchanged) in the style of steps 12-13: full names, 90% equal-tailed credible intervals, the same order and colours, dashed line at 0.5. Its medians match `cles_posterior/output/cles_summary.csv`, whose intervals are 95%. Steps 12 and 13 now also save their panels to `artifacts/cutoff_diff_panels.rds` and `artifacts/ratio_diagnostics_panels.rds`. Step 15 (`code/assemble_combined_diagnostics.R`) combines the six panels into `output/combined_diagnostics.pdf`/`.png` (16 x 18 in, 300 dpi): three rows titled "Common language effect size (CLES)", "Difference in % above clinical cutoff" and "Mean ratio", each with the distributions on the left and posterior vs. observed on the right, tagged A-F. Label positions in panel A are stored in each panel's data so the panels keep their own labels when reused. `main.R` now also loads `grid`, which step 11 already needed.
+
+## 18. Added 2026-11-10: "% above cutoff" forest plots side by side
+
+Step 16 (`code/combine_cutoff_forest_plots.R`) places the two full-name forest plots of the proportion above the clinical cutoff side by side: A = with ADHD, B = without ADHD. They are taken from `artifacts/forest_plots.rds` and relabelled exactly as in step 9, so they look the same as the single plots in `output/full_names/` (95% equal-tailed credible intervals, x-axis 0-1). Saved as `output/full_names/forest_pct_above_cutoff_side_by_side.pdf`/`.png`, 16 x 8 in, 300 dpi.
+
+## 19. Changed 2026-11-10: side-by-side "% above cutoff" plots now use 90% intervals
+
+At the user's request, step 16 now recomputes the proportion above the cutoff per draw from the 8 sibling folders' `posterior_draws.rds` and `model_fit.rds` (same calculation as `summarize_forest_intervals.R`), and shows the median with a 90% equal-tailed credible interval. Styling, labels (names only), order and size are unchanged. The single forest plots and `artifacts/forest_intervals.rds` keep their 95% intervals.

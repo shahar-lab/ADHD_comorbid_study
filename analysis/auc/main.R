@@ -46,3 +46,7 @@ source(file.path(code_dir, "compare_auc_pairwise.R"))
 
 # 7. Results paragraph and cutoff-methodology note (saves to output/)
 source(file.path(code_dir, "write_reports.R"))
+
+# 8. Combined ROC plot with full measure names and without PATAS, read from the
+# ROC artifacts above (saves to output/full_names/)
+source(file.path(code_dir, "plot_roc_combined_full_names.R"))

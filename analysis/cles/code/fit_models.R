@@ -4,8 +4,9 @@
 df_full <- readRDS(file.path(artifacts_dir, "df_full.rds"))
 
 # Domain-table order (per spec). Mean-submodel priors (intercept_mean/sd, b_sd,
-# b_mean = 0) are reused verbatim from each sibling *_regression_analysis
-# model's already-approved priors. Sigma-submodel priors are new (log link,
+# b_mean = 0) are reused from each sibling *_regression_analysis model's
+# approved priors; the STAI intercepts are shifted +20 to the 20-80 scale to
+# match those siblings (STAI-State 35, STAI-Trait 36). Sigma-submodel priors are new (log link,
 # dpar = "sigma"): sigma Intercept mean = log of the sibling model's
 # exponential(rate) sigma-prior mean; sigma Intercept/b SD fixed at 0.5 for
 # every questionnaire, all user-approved.
@@ -17,7 +18,7 @@ questionnaire_specs <- tibble(
                             "Psychosis-related", "Attitudes", "Cognitive ability"),
   label                = c("ASRS", "WURS", "AQ", "STAI-State", "STAI-Trait",
                             "BDI", "OCI-R", "PQ-B", "PATAS", "ICAR"),
-  intercept_mean       = c(18, 13, 20, 15, 16, 10, 14, 2, 16, 9),
+  intercept_mean       = c(18, 13, 20, 35, 36, 10, 14, 2, 16, 9),
   intercept_sd         = c(10, 10, 10, 10, 10, 10, 10, 5, 10, 5),
   b_sd                 = c(15, 20, 10, 12, 12, 10, 10, 5, 12, 5),
   sigma_intercept_mean = c(2.526, 2.813, 2.303, 2.526, 2.526, 2.303, 2.303, 1.386, 2.303, 1.386),

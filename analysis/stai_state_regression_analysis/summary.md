@@ -11,7 +11,7 @@
 * **Predictor (x):** `group_declared` (`ADHD` / `TD`), releveled so `TD` is the reference level. Intercept = TD mean; the `group_declared` coefficient (`b_group`) = ADHD - TD, already on the raw stai_state scale.
 
 ## 3. Priors (user-approved)
-* `Intercept ~ normal(15, 10)` - TD mean, weakly informative, anchored to the STAI-State 0-60 scale.
+* `Intercept ~ normal(35, 10)` - TD mean, weakly informative, anchored to the STAI-State 20-80 scale (original prior normal(15, 10) on the 0-60 scale, shifted +20).
 * `b_group ~ normal(0, 12)` - ADHD - TD difference.
 * `sigma ~ exponential(0.08)`
 

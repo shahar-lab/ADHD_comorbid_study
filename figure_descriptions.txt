@@ -1,0 +1,67 @@
+FIGURE DESCRIPTIONS
+ADHD comorbid study
+
+Data source for all figures: data/processed_data/df_remove_diagnosis_contradiction.Rdata (processed dataset). Groups: ADHD and TD (typically developing). Scores: BDI (Beck Depression Inventory), STAI-State and STAI-Trait (State-Trait Anxiety Inventory, rescaled to 20-80 by adding 20 to the raw 0-60 score), OCI-R (Obsessive-Compulsive Inventory-Revised), PQ-B (Psychotic-Like Experiences Questionnaire, brief), AQ (Autism-Spectrum Quotient, AQ-50). Symptom counts: DIVA inattention (IA) and hyperactivity-impulsivity (HI) symptoms, each 0-9; their sum (total) ranges 0-18.
+
+All intervals are Bayesian credible intervals (CrI) or, in the symptom figures, 90% confidence intervals of the mean, as stated in each description.
+
+
+================================================================
+FIGURE 1. symptoms_combined_6 (output/combined_6/symptoms_combined_6.png)
+================================================================
+
+Figure 1. Scores on five questionnaires plotted against the total DIVA symptom count (inattention plus hyperactivity-impulsivity, 0-18), by group.
+
+Panels: Depressive symptoms (BDI), Trait anxiety (STAI-Trait), State anxiety (STAI-State), Obsessive-compulsive symptoms (OCI-R), Psychotic-like experiences (PQ-B) and Autistic traits (AQ), in that order, left to right and top to bottom.
+
+What is shown: each small circle is one participant (ADHD in blue, TD in orange), horizontally jittered because the symptom count is an integer. Black dots show the mean questionnaire score at each total symptom count, with 90% confidence intervals of the mean as black whiskers. The dashed black line is a linear regression fitted to all participants with complete data on that measure (no group split; no confidence band shown).
+
+Samples (complete cases): BDI n = 430; STAI-Trait n = 427; STAI-State n = 427; OCI-R n = 425; AQ n = 429; PQ-B n = 347.
+
+Results. In all six measures, scores increase with the symptom count. Regression slopes (points per symptom, 90% CI) and Pearson correlations (r) across all participants were:
+- BDI: slope 0.80 [0.68, 0.91], r = 0.49, p < .001
+- STAI-Trait: slope 1.01 [0.86, 1.15], r = 0.48, p < .001
+- STAI-State: slope 0.93 [0.78, 1.08], r = 0.44, p < .001
+- OCI-R: slope 0.91 [0.76, 1.07], r = 0.42, p < .001
+- PQ-B: slope 0.24 [0.19, 0.29], r = 0.38, p < .001
+- AQ: slope 0.62 [0.54, 0.71], r = 0.51, p < .001
+
+The ADHD group occupies the higher end of the symptom range in every panel. Note: these are descriptive associations across both groups together. They do not show that symptoms cause higher scores, and they are not corrected for group.
+
+
+================================================================
+FIGURE 2. regression_results_6_AD (graphs/output/regression_results_6_AD.png)
+================================================================
+
+Figure 2. Group comparisons on six questionnaires: raw scores (left) and the posterior distribution of the proportion of each group scoring at or above the clinical cutoff (right).
+
+Panels: Depressive symptoms (BDI), Trait anxiety (STAI-Trait), State anxiety (STAI-State), Obsessive-compulsive symptoms (OCI-R), Psychotic-like experiences (PQ-B) and Autistic traits (AQ), in that order, two per row. Each section has a left (A-type) and right (D-type) panel, shown without letter labels.
+
+Left panel: each circle is one participant, jittered horizontally within each group (ADHD in blue, TD in orange). The shaded background marks the clinical cutoff (dashed line, value labelled): BDI 14, STAI-Trait 44, STAI-State 40, OCI-R 21, PQ-B 7, AQ 32. Black squares with whiskers show the posterior median and 90% credible interval of each group mean, from a Bayesian linear regression of the score on group (TD as reference).
+
+Right panel: posterior distributions (curves) of the proportion of each group at or above the cutoff, with the posterior median (dot) and interval. Curves are scaled to the same peak height for display only; height does not indicate a larger proportion. The horizontal axis runs from 0 to 1.
+
+Results. Group means differ in all six measures, with ADHD higher than TD (posterior median difference, 90% CrI, in raw score points): BDI 8.28; STAI-Trait 10.63; STAI-State 9.66; OCI-R 9.19; PQ-B 2.43; AQ 6.78 (AQ 95% CrI 5.83 to 7.76). Model-based percentages at or above the cutoff (posterior median, ADHD vs TD): BDI 56.1% vs 20.8%; STAI-Trait 58.2% vs 22.3%; STAI-State 66.9% vs 33.9%; OCI-R 56.9% vs 27.2%; PQ-B 25.9% vs 9.1%; AQ 4.7% vs 0.3%.
+
+Methodological note: these percentages are model-implied, assuming each score is normally distributed within a group. The observed proportions in the data differ from the model estimates for several measures (for example, AQ at or above 32: observed 7.3% of ADHD and 0.9% of TD, against 4.7% and 0.3% from the model). The model-based percentages should be reported with this caveat, or replaced with observed proportions.
+
+
+================================================================
+FIGURE 3. combined_posterior_symmetric_6 (graphs/output/combined_posterior_symmetric_6.png)
+================================================================
+
+Figure 3. Posterior summaries of three group-difference measures for six questionnaires: common language effect size (A), difference in percentage above the clinical cutoff (B), and mean ratio (C).
+
+Panels:
+A. Common language effect size (CLES): the probability that a randomly chosen ADHD participant scores higher than a randomly chosen TD participant (0.5 = no difference, dashed line).
+B. Difference in percentage above the clinical cutoff, with ADHD minus without ADHD (0 = no difference, dashed line). Model-based; see the methodological note in the description of Figure 2.
+C. Mean ratio, with ADHD mean divided by TD mean (1 = no difference, dashed line).
+
+Each dot is the posterior median and each bar a 90% credible interval. Values are printed to the right of each interval as "median [lower-upper]". Measures, top to bottom: depressive symptoms (BDI), trait anxiety (STAI-Trait), state anxiety (STAI-State), obsessive-compulsive symptoms (OCI-R), psychotic-like experiences (PQ-B), autistic traits (AQ).
+
+Results (median [90% CrI]):
+A. CLES: BDI 0.75 [0.71-0.79]; STAI-Trait 0.75 [0.72-0.79]; STAI-State 0.73 [0.69-0.76]; OCI-R 0.71 [0.67-0.75]; PQ-B 0.69 [0.64-0.73]; AQ 0.78 [0.74-0.81].
+B. Difference in % above cutoff (percentage points): BDI 35.2 [29.5-41.1]; STAI-Trait 35.8 [30.0-41.5]; STAI-State 32.9 [26.9-39.0]; OCI-R 29.7 [23.8-35.4]; PQ-B 16.7 [12.3-21.4]; AQ 4.4 [3.2-5.9].
+C. Mean ratio: BDI 2.18 [1.90-2.54]; STAI-Trait 1.30 [1.24-1.36]; STAI-State 1.27 [1.22-1.33]; OCI-R 1.66 [1.50-1.86]; PQ-B 2.06 [1.69-2.60]; AQ 1.46 [1.39-1.55].
+
+All six measures show intervals entirely above the null value for CLES and for the mean ratio, indicating higher scores in the ADHD group. Interpretation: CLES is highest for AQ (0.78) and lowest for PQ-B (0.69). The ratio is largest for BDI and PQ-B (about 2.1 to 2.2) and smallest for STAI-State (1.27). The cutoff difference is smallest for AQ (4.4 points), reflecting how few participants in either group exceed the AQ cutoff; see the methodological note in Figure 2.

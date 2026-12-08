@@ -24,8 +24,10 @@ Mean submodel — reused verbatim from each sibling model's already-approved pri
 | ASRS | normal(18, 10) | normal(0, 15) |
 | WURS | normal(13, 10) | normal(0, 20) |
 | AQ | normal(20, 10) | normal(0, 10) |
-| STAI-State | normal(15, 10) | normal(0, 12) |
-| STAI-Trait | normal(16, 10) | normal(0, 12) |
+| STAI-State | normal(35, 10) | normal(0, 12) |
+| STAI-Trait | normal(36, 10) | normal(0, 12) |
+
+The STAI scores are on the 20–80 scale (raw 0–60 score + 20), so the STAI intercepts are shifted +20 from the original 0–60 priors (15 and 16).
 | BDI | normal(10, 10) | normal(0, 10) |
 | OCI-R | normal(14, 10) | normal(0, 10) |
 | PQ-B | normal(2, 5) | normal(0, 5) |

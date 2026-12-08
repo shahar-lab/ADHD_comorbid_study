@@ -10,6 +10,8 @@ load(file.path(data_path, "df_remove_diagnosis_contradiction.Rdata"))
 df <- df_remove_diagnosis_contradiction |>
   mutate(group_declared = factor(group_declared, levels = c("ADHD", "TD")),
          group_declared = relevel(group_declared, ref = "TD")) |>
+  # Rescale stai_state from the file's 0-60 scoring to the 20-80 scale (+20 per score).
+  mutate(stai_state = stai_state + 20) |>
   select(subjectid, group_declared, stai_state) |>
   # Missing stai_state rows dropped, per spec (filter(!is.na(stai_state)) given directly).
   filter(!is.na(stai_state))

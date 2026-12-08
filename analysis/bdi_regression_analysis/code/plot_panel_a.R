@@ -28,9 +28,9 @@ print(pred_summary)
 
 p_panel_a <- ggplot(df, aes(x = group_declared, y = bdi)) +
   # Shaded cutoff bands, drawn first so all data/prediction layers sit on top
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = cutoff_raw,
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = cutoff_raw,
            fill = band_colors["below"], alpha = 0.25) +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = cutoff_raw, ymax = 63,
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = cutoff_raw, ymax = Inf,
            fill = band_colors["at_or_above"], alpha = 0.25) +
   geom_hline(yintercept = cutoff_raw, linetype = "dashed", color = "grey40") +
   annotate("text", x = Inf, y = cutoff_raw, label = "14",
@@ -58,7 +58,7 @@ p_panel_a <- ggplot(df, aes(x = group_declared, y = bdi)) +
                           override.aes = list(shape = 19, size = 3, alpha = 1))
   ) +
   scale_x_discrete(labels = group_labels) +
-  scale_y_continuous(limits = c(0, 63)) +
+  scale_y_continuous(limits = c(-0.04, 1.04) * 63) +
   labs(x = "Group", y = "BDI score (0-63)") +
   theme_minimal(base_size = 13) +
   theme(panel.grid = element_blank(), legend.position = "top", legend.title = element_blank())

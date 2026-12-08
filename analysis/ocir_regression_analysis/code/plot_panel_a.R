@@ -25,9 +25,9 @@ print(pred_summary)
 
 p_panel_a <- ggplot(df, aes(x = group_declared, y = ocir)) +
   # Shaded cutoff bands, drawn first so all data/prediction layers sit on top
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = cutoff_raw,
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = cutoff_raw,
            fill = band_colors["below"], alpha = 0.25) +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = cutoff_raw, ymax = 72,
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = cutoff_raw, ymax = Inf,
            fill = band_colors["at_or_above"], alpha = 0.25) +
   geom_hline(yintercept = cutoff_raw, linetype = "dashed", color = "grey40") +
   annotate("text", x = Inf, y = cutoff_raw, label = "21",
@@ -58,7 +58,7 @@ p_panel_a <- ggplot(df, aes(x = group_declared, y = ocir)) +
                           override.aes = list(shape = 19, size = 3, alpha = 1))
   ) +
   scale_x_discrete(labels = c(TD = "without ADHD", ADHD = "with ADHD")) +
-  scale_y_continuous(limits = c(0, 72)) +
+  scale_y_continuous(limits = c(-0.04, 1.04) * 72) +
   labs(x = "Group", y = "OCIR score (0-72)") +
   theme_minimal(base_size = 13) +
   theme(panel.grid = element_blank(), legend.position = "top", legend.title = element_blank())

@@ -4,11 +4,10 @@
 df <- readRDS(file.path(artifacts_dir, "df_regression.rds"))
 
 # User-approved priors. TD is the reference level, so Intercept = TD mean
-# (weakly informative, anchored to this dataset's 0-3-per-item STAI-Trait
-# scoring, 20 items, range 0-60) and the single "b" coefficient = ADHD - TD
+# (weakly informative; prior mean shifted +20 from the original 0-60 prior, to the 20-80 scale) and the single "b" coefficient = ADHD - TD
 # (raw stai_trait scale, no standardization needed).
 regression_priors <- c(
-  prior(normal(16, 10), class = "Intercept"),
+  prior(normal(36, 10), class = "Intercept"),
   prior(normal(0, 12), class = "b"),
   prior(exponential(0.08), class = "sigma")
 )

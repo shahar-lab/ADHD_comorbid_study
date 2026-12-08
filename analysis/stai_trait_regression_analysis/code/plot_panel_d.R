@@ -34,7 +34,7 @@ span <- diff(r)
 xlim_prop <- c(max(0, r[1] - 0.20 * span), min(1, r[2] + 0.20 * span))
 
 p_panel_d <- ggplot(prop_df, aes(x = theta, y = 0, fill = group_declared, colour = group_declared)) +
-  stat_slab(alpha = 0.50, show.legend = FALSE) +
+  stat_density(aes(y = after_stat(scaled) * 0.6), geom = "density", outline.type = "upper", trim = TRUE, alpha = 0.50, show.legend = FALSE) +
   stat_pointinterval(
     aes(linewidth = after_stat(.width)),
     .width     = c(0.80, 0.90),

@@ -1,20 +1,20 @@
 metric,value
-mean_diff_ADHD_minus_TD,7.094
-median_diff_ADHD_minus_TD,7.376
-cohens_d,1.152
-cohens_d_ci_low,0.955
-cohens_d_ci_high,1.350
-mean_diff_ci_low,5.967
-mean_diff_ci_high,8.221
-t_statistic,12.371
+mean_diff_ADHD_minus_TD,7.009
+median_diff_ADHD_minus_TD,7.310
+cohens_d,1.096
+cohens_d_ci_low,0.900
+cohens_d_ci_high,1.292
+mean_diff_ci_low,5.839
+mean_diff_ci_high,8.180
+t_statistic,11.768
 t_df,462.00
 t_pvalue,< 2.2e-16
 t_test_type,Student
 shapiro_W_ADHD,0.993
-shapiro_p_ADHD,0.4684
-shapiro_W_TD,0.991
-shapiro_p_TD,0.1254
-var_test_F,0.979
-var_test_p,0.8723
-wilcoxon_W,42427.0
+shapiro_p_ADHD,0.4193
+shapiro_W_TD,0.994
+shapiro_p_TD,0.3905
+var_test_F,1.034
+var_test_p,0.798
+wilcoxon_W,41748.0
 wilcoxon_p,< 2.2e-16
